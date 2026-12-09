@@ -1,4 +1,4 @@
-# Agent Forge — Architecture
+# Agent Spec Harness — Architecture
 
 > Status: design draft. Source material for the public README and docs.
 > This document must stay organization-neutral: every name, URL, ticket key and
@@ -572,9 +572,9 @@ The CLI is stdlib-only. Optional components install on demand and are pinned for
 reproducibility.
 
 ```bash
-git clone https://github.com/<owner>/agent-forge ~/agent-forge
-~/agent-forge/install.sh                 # CLI + Claude Code plugin + graphify + user config + doctor
-~/agent-forge/install.sh --with rag,kev  # same, plus optional components
+git clone https://github.com/<owner>/agent-spec-harness ~/agent-spec-harness
+~/agent-spec-harness/install.sh                 # CLI + Claude Code plugin + graphify + user config + doctor
+~/agent-spec-harness/install.sh --with rag,kev  # same, plus optional components
 ahk install rag | kev | graph           # add a component later
 ahk doctor
 ```
