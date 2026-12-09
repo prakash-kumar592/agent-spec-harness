@@ -19,7 +19,7 @@ the state; the agent (Claude Code, or any agent that reads `AGENTS.md`) does the
 ## Quick start
 
 ```bash
-git clone https://github.com/<owner>/ai-harness-kit ~/ai-harness-kit
+git clone https://github.com/prakash-kumar592/AI-harness ~/ai-harness-kit
 ~/ai-harness-kit/install.sh                  # CLI, Claude Code plugin, graphify, user config, doctor
 ~/ai-harness-kit/install.sh --with rag,kev   # optional: local RAG and the local Kev judge
 

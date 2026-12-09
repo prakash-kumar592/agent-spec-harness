@@ -1,6 +1,6 @@
 {
   "name": "ai-harness-kit",
-  "owner": { "name": "ai-harness-kit contributors" },
+  "owner": { "name": "Prakash Kumar" },
   "plugins": [
     {
       "name": "ai-harness",
