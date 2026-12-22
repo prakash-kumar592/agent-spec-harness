@@ -80,7 +80,7 @@ class VerifyProgressTest(TempRepoCase):
         proc.send_signal(signal.SIGTERM)
         out, _ = proc.communicate(timeout=20)
         child = int(pidfile.read_text())
-                st = Path(f"/proc/{child}/stat")
+        st = Path(f"/proc/{child}/stat")
         def alive():
             try:
                 if st.exists():                         # Linux: a zombie (Z) is dead, only not reaped yet
