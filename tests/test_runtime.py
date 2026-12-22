@@ -1,6 +1,7 @@
 import io
 import json
 import os
+from pathlib import Path
 import subprocess
 import sys
 import unittest
@@ -79,9 +80,19 @@ class VerifyProgressTest(TempRepoCase):
         proc.send_signal(signal.SIGTERM)
         out, _ = proc.communicate(timeout=20)
         child = int(pidfile.read_text())
-        time.sleep(0.3)
-        with self.assertRaises(ProcessLookupError):
-            os.kill(child, 0)                           # the whole suite tree is gone, no orphan
+                st = Path(f"/proc/{child}/stat")
+        def alive():
+            try:
+                if st.exists():                         # Linux: a zombie (Z) is dead, only not reaped yet
+                    return st.read_text().rsplit(")", 1)[1].split()[0] != "Z"
+                os.kill(child, 0)
+                return True
+            except (FileNotFoundError, ProcessLookupError):
+                return False
+        end = time.monotonic() + 5
+        while alive() and time.monotonic() < end:
+            time.sleep(0.05)
+        self.assertFalse(alive())                       # the whole suite tree is gone, no orphan                           # the whole suite tree is gone, no orphan
         result = json.loads((feature.feature_dir(self.repo, "PROJ-1") / "verify" / "001" / "result.json").read_text())
         self.assertEqual(result["outcome"], "blocked")
         self.assertTrue(result["interrupted"])
